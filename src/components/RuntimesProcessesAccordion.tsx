@@ -9,6 +9,7 @@ import {
 } from '@patternfly/react-core';
 import React from 'react';
 import { EapInstance, JvmInstance } from '../api/interfaces';
+import './RuntimesProcessesAccordion.scss';
 
 export interface InstanceInfoTitles {
   id: string; // JvmInstance attribute key
@@ -55,7 +56,11 @@ const RuntimesProcessesAccordion = ({
     }
   }, []);
   return (
-    <Accordion asDefinitionList={false} togglePosition="start">
+    <Accordion
+      asDefinitionList={false}
+      togglePosition="start"
+      className="runtimes-processes-accordion"
+    >
       <Content>
         {instances.map((instance, index) => {
           return (
@@ -66,24 +71,14 @@ const RuntimesProcessesAccordion = ({
               <AccordionToggle
                 id={`instance-${index}-toggle`}
                 onClick={() => toggle(`instance-${index}-toggle`)}
-                style={{
-                  // the styling for the Accordion is pulling in the pf4-v5.css
-                  // these are used to make it look more like the pf5 Accordion at the moment
-                  justifyContent: 'start',
-                  columnGap: 16,
-                }}
               >
                 {instance.title}
               </AccordionToggle>
-              <AccordionContent
-                style={{
-                  // by default the Accordion content is smaller and light gray, which is kind of hard to read
-                  // use the following styling to better match the mockups
-                  fontSize: 'inherit',
-                  color: 'inherit',
-                }}
-              >
-                <Content component={ContentVariants.dl}>
+              <AccordionContent>
+                <Content
+                  component={ContentVariants.dl}
+                  className="runtimes-processes-dl"
+                >
                   {instanceDataRows.map((row) => {
                     if (instance[row.id as keyof typeof instance]) {
                       return (

@@ -4,36 +4,14 @@ import '@testing-library/jest-dom';
 import InventorySystemPropertiesCard from './InventorySystemPropertiesCard';
 
 describe('Inventory System Properties Card', () => {
-  it('should render 3 skeleton rows while loading', () => {
-    const { container } = render(
-      <InventorySystemPropertiesCard
-        title="Test"
-        isLoading={true}
-        content={<p>Test Content</p>}
-      />,
-    );
-    expect(container.getElementsByClassName('pf-v6-c-skeleton').length).toBe(3);
-  });
-
-  it('should not render passed content while loading', () => {
+  it('should display title and passed content', () => {
     render(
       <InventorySystemPropertiesCard
-        title="Test"
-        isLoading={true}
+        title="Test Title"
         content={<p>Test Content</p>}
       />,
     );
-    expect(screen.queryByText('Test Content')).toBeNull();
-  });
-
-  it('should display passed content when finished loading', () => {
-    render(
-      <InventorySystemPropertiesCard
-        title="Test"
-        isLoading={false}
-        content={<p>Test Content</p>}
-      />,
-    );
-    expect(screen.queryByText('Test Content')).toBeDefined();
+    expect(screen.getByText('Test Title')).toBeInTheDocument();
+    expect(screen.getByText('Test Content')).toBeInTheDocument();
   });
 });

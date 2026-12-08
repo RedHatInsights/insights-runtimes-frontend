@@ -47,14 +47,13 @@ const RuntimesProcessesCard = ({ hostname }: { hostname: string }) => {
     fetchData();
   }, []);
 
-  if (!isLoading && instances.length == 0) {
+  if (isLoading || instances.length == 0) {
     return <React.Fragment></React.Fragment>;
   }
 
   return (
     <InventorySystemPropertiesCard
       title="Application Services Processes"
-      isLoading={isLoading}
       content={
         <ProcessesAccordion instances={formatInstancesData(instances)} />
       }
