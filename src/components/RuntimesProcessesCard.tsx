@@ -34,7 +34,9 @@ const RuntimesProcessesCard = ({ hostname }: { hostname: string }) => {
       try {
         const response: RuntimesInventoryResponse =
           await fetchJvmInstances(hostname);
-        const instances: JvmInstance[] = response?.response;
+        const instances: JvmInstance[] = Array.isArray(response?.response)
+          ? response.response
+          : [];
         setInstances(instances);
       } catch (error) {
         console.error(error);

@@ -3,6 +3,7 @@ import { render, screen, waitFor } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import RuntimesProcessesCard from './RuntimesProcessesCard';
 import * as api from '../api/api';
+import { RuntimesInventoryResponse } from '../api/interfaces';
 import { emptyResponse, mockInstance } from '../utils/test-utils';
 
 describe('Runtimes Processes Card', () => {
@@ -28,6 +29,18 @@ describe('Runtimes Processes Card', () => {
       expect(fetchSpy).toHaveBeenCalledWith('error');
     });
     expect(console.error).toHaveBeenCalledWith('error');
+    expect(screen.queryByText('Application Services Processes')).toBeNull();
+    expect(screen.queryByText('pf-v6-c-accordion')).toBeNull();
+  });
+
+  it('should not display anything if response data is not an array', async () => {
+    const fetchSpy = jest.spyOn(api, 'fetchJvmInstances').mockResolvedValue({
+      response: 'not an array',
+    } as unknown as RuntimesInventoryResponse);
+    render(<RuntimesProcessesCard hostname={'invalid'} />);
+    await waitFor(() => {
+      expect(fetchSpy).toHaveBeenCalledWith('invalid');
+    });
     expect(screen.queryByText('Application Services Processes')).toBeNull();
     expect(screen.queryByText('pf-v6-c-accordion')).toBeNull();
   });
