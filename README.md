@@ -71,6 +71,21 @@ This will run the local app with a `customProxy` to route traffic intended for t
 
 This will run this repository with all the requisite information to populate the Inventory page and start displaying our mock data. Once everything is running, you should be able to visit https://stage.foo.redhat.com:1337/insights/inventory and start viewing Inventory and Runtimes information.
 
+## Running with local insights-inventory-frontend
+
+In this repo, run the application as a federated module on port 8002 (default): `npm run start`
+
+In the insights-inventory-frontend repo, add the following to the `module.exports` in the `fec.config.js`:
+```
+  ...(process.env.LOCAL_RUNTIMES && {
+    routes: {
+      '/apps/runtimes': { host: 'http://127.0.0.1:8002' },
+    },
+  }),
+```
+
+and then run: `LOCAL_RUNTIMES=true npm run start:proxy`
+
 ## Common Problems You Might Encounter
 (taken from the insights-inventory-frontend readme, but also applicable here)
 

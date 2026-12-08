@@ -1,0 +1,68 @@
+.runtimes-processes-accordion {
+  // Removes the background colour change when the card is expanded
+  --pf-v6-c-accordion__item--m-expanded--BackgroundColor: transparent;
+  --pf-v5-c-accordion__item--m-expanded--BackgroundColor: transparent;
+
+  .pf-v6-c-accordion__toggle {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    column-gap: var(--pf-t--global--spacer--sm, 8px);
+    font-size: var(--pf-t--global--font--size--body--default, 14px);
+    font-weight: var(--pf-t--global--font--weight--body--bold, 600);
+    padding: var(--pf-t--global--spacer--sm, 8px) 0;
+
+    // Removes the highlight on the accordion row
+    &:hover,
+    &:focus,
+    &:active,
+    &.pf-m-expanded {
+      background: transparent !important;
+      background-color: transparent !important;
+    }
+
+    // Toggle arrow icon
+    .pf-v6-c-accordion__toggle-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: var(--pf-t--global--border--radius--full, 9999px);
+      background-color: transparent;
+      transform-origin: center center;
+      transform: rotate(90deg) !important; // points DOWN when closed
+      transition: background-color var(--pf-t--global--motion--duration--fade--default, 150ms) ease,
+                  transform var(--pf-t--global--motion--duration--icon--default, 200ms) ease;
+    }
+
+    // Adds colour change to the toggle icon on hover
+    &:hover .pf-v6-c-accordion__toggle-icon,
+    &:focus .pf-v6-c-accordion__toggle-icon {
+      background-color: var(
+        --pf-v6-c-button--m-plain--hover--BackgroundColor,
+        var(--pf-t--global--background--color--action--plain--hover, #f0f0f0)
+      );
+    }
+
+    &.pf-m-expanded .pf-v6-c-accordion__toggle-icon {
+      transform: rotate(-90deg) !important; // points UP when expanded
+    }
+  }
+
+  .runtimes-processes-dl {
+    display: grid;
+    grid-template-columns: minmax(140px, max-content) 1fr;
+    row-gap: var(--pf-t--global--spacer--sm, 8px);
+    column-gap: var(--pf-t--global--spacer--md, 16px);
+    margin: 0;
+
+    dt {
+      color: var(--pf-t--global--text--color--regular, inherit);
+    }
+
+    dd {
+      word-break: break-word;
+    }
+  }
+}
